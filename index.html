@@ -14,6 +14,7 @@ button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
 button:focus-visible,input:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flake{display:none}}
 </style></head><body>
+
 <main>
 <style>
 .card{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;padding:26px 18px 34px;margin:6px;background:#16202acc;position:relative;animation:rise .9s ease-out}
@@ -66,47 +67,9 @@ form small{color:#5d6670}
 .bit{width:8px;height:13px;border-radius:0;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translate(30px,108vh) rotate(360deg)}}
 </style>
-<form id="rsvp" novalidate>
-<h2>Will you join us?</h2>
-<input id="from" maxlength="40" required placeholder="Your name" aria-label="Your name">
-<div class="choices" role="group" aria-label="Will you come?"><button type="button" data-a="yes">I'll be there</button><button type="button" data-a="maybe">Maybe</button><button type="button" data-a="no">Can't make it</button></div>
-<div id="extra">
-<label for="people">How many people, including you?</label><input id="people" type="number" min="1" max="20" value="1" inputmode="numeric">
-<div class="choices" role="group" aria-label="Meal"><button type="button" data-m="fasting">Fasting</button><button type="button" data-m="regular">Not fasting</button><button type="button" data-m="mixed" hidden>Both</button></div>
-<div id="fastBox" hidden><label for="fastN">How many of them are fasting?</label><input id="fastN" type="number" min="1" value="1" inputmode="numeric"></div>
-</div>
-<button id="save">Copy my reply</button>
-<small>Copy your reply, then paste it in a message to Mr. Nur.</small>
-<textarea id="out" readonly hidden rows="3" aria-label="Your reply"></textarea>
-</form>
-<div id="msg" role="status"></div>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const LABEL={yes:"Coming",maybe:"Maybe",no:"Can't make it"};
-let meal="",answer="";
-const choices=[...document.querySelectorAll("[data-a]")];
-const meals=[...document.querySelectorAll("[data-m]")];
-const size=()=>Math.min(20,Math.max(1,parseInt($("people").value,10)||1));
-function paint(){
-  choices.forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===answer));
-  if(size()<2&&meal==="mixed")meal="";
-  meals.forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===meal);if(b.dataset.m==="mixed")b.hidden=size()<2});
-  $("extra").hidden=answer==="no";$("fastBox").hidden=meal!=="mixed";$("fastN").max=size()-1;
-}
-choices.forEach(b=>b.onclick=()=>{answer=b.dataset.a;paint()});meals.forEach(b=>b.onclick=()=>{meal=b.dataset.m;paint()});$("people").oninput=paint;paint();
-function confetti(){for(let i=0;i<60;i++){const s=document.createElement("i");s.className="bit";s.style.left=Math.random()*100+"vw";s.style.background=["#947757","#ffffff","#c4a882","#947757"][i%4];s.style.animationDelay=Math.random()+"s";document.body.append(s);setTimeout(()=>s.remove(),4200)}}
-$("rsvp").onsubmit=async e=>{e.preventDefault();const from=$("from").value.trim();
-  if(!from||!answer){$("msg").textContent="Add your name and pick a reply.";return}
-  const going=answer!=="no",people=going?size():0;
-  if(going&&!meal){$("msg").textContent="Choose fasting or not fasting.";return}
-  const fasting=meal==="fasting"?people:meal==="regular"?0:Math.min(people-1,Math.max(1,parseInt($("fastN").value,10)||1));
-  const text="RSVP, Christmas Eve Dinner: "+from+" - "+LABEL[answer]+(going?". People: "+people+". Fasting: "+fasting+", not fasting: "+(people-fasting):"")+".";
-  $("out").value=text;$("out").hidden=false;
-  try{await navigator.clipboard.writeText(text);$("msg").textContent="Copied. Now paste it in a message to Mr. Nur.";if(answer==="yes")confetti()}
-  catch{$("out").select();$("msg").textContent="Copy the text above and send it to Mr. Nur."}};
-</script>
-<script>
-for(let i=0;i<150;i++){const f=document.createElement("i"),z=i%12?2+Math.random()*5:8+Math.random()*3;f.className="flake";f.setAttribute("aria-hidden","true");Object.assign(f.style,{left:Math.random()*100+"vw",width:z+"px",height:z+"px",opacity:.3+Math.random()*.55,animationDuration:8+Math.random()*10+"s",animationDelay:-Math.random()*18+"s"});document.body.append(f)}
+function snow(){for(let i=0;i<150;i++){const f=document.createElement("i"),z=i%12?2+Math.random()*5:8+Math.random()*3;f.className="flake";f.setAttribute("aria-hidden","true");Object.assign(f.style,{animationFillMode:"backwards",left:Math.random()*100+"vw",width:z+"px",height:z+"px",opacity:.3+Math.random()*.55,animationDuration:8+Math.random()*10+"s",animationDelay:-Math.random()*18+"s"});document.body.append(f)}}
+snow();
 </script>
 </body></html>
